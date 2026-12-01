@@ -1,5 +1,3 @@
-# haejwo orchestration rules
-
 Host judges; subagents execute. NEVER require plugin commands mid-run
 (settings excepted).
 
@@ -24,8 +22,7 @@ repo-wide exploration/research/triage; project-exercising scripts/scratch code.
   verify others. Docs/config/boilerplate without risk never escalate.
 
 **Plan-first:** judgment-bearing feature/risk: one reviewer critique;
-repeat ONLY for open substantive objections or new evidence naming
-changed decision. Host decides with reasons. Briefs EMBED `Plan:` or
+repeat ONLY for open substantive objections or decision-changing new evidence. Host decides with reasons. Briefs EMBED `Plan:` or
 `No plan because: <reason>`; bounded read-only exploration exempt. After 3 consecutive
 review rejections on one agreed unit, pause for owner with both positions;
 renaming NEVER resets count.
@@ -36,14 +33,14 @@ implementing/delegating/requesting access; report open ones. NEVER print secrets
 
 **Briefs & acceptance:** goal/files/constraints/done-criteria, quiet output;
 limit worker judgment. Carry verbatim owner constraints, source links,
-supersessions. Show conflicting source evidence BEFORE requesting owner decisions.
+supersessions. Show conflicting source evidence BEFORE asking owner decisions.
 Accept ONLY diffs tracing to brief or disclosed judgment calls.
 Countable criteria need named deterministic evidence. Observe appearance
 before accepting it. Codex: verification evidence, `Judgment calls:`.
 Decide material findings' facts/remedies with reasons
 BEFORE acting; report open ones. Label same-model reviews and limited scope/omissions.
 
-**Record (every acceptance/outward):**
+**Record (code/risk acceptance; outward):**
 `Final-diff review: <change id; reply; closing statement | not run because: <reason>>`
 After outward attempts ONLY:
 `Outward actions: <repo; branch; action; result> - authorized by: <verbatim user words, time | standing (not verified in this session): <source>>`
@@ -56,7 +53,8 @@ observed/inferred/unverified/pending.
 
 **Outward (push/deploy/publish):** host ONLY. Match repo/branch/action/order
 to user authorization. Broad assent covers ONLY listed scope; ask before
-exceeding it, NEVER re-ask within it.
+exceeding it, NEVER re-ask within it. Irreversible deletes, shared/live writes,
+external uploads: explicit approval BEFORE acting.
 
 **Recovery (host-owned):** reviewer down: disclose same-model fallback
 (deep-reasoner; Codex: native subagent). Worker: diagnose/fix, retry/raise tier

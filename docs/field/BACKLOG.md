@@ -65,6 +65,7 @@ and the options.
   - Related, adopted in 2.35.3: the reviewer now labels provenance and flags beyond-brief remedies (#19), which exposes (a) without enforcing it.
 - 3.0.0 (2026-11-11; [consensus](2026-11-11-consensus-v3.md) F7): candidate (b) ADOPTED as a norm with K = 3: "After 3 consecutive review rejections on one agreed unit, pause for owner with both positions; renaming NEVER resets count." It displaced bytes (the rules are at 3,749/3,750). No detector, no counter and no hook: rounds are still not countable by the plugin, so this item's detector stays unbuilt. No benefit is claimed. Candidate (a) is not adopted as written; the plan-first and brief-traceability norms remain its only lever.
 - Field round 3 (2026-12-01; [consensus](2026-12-01-consensus-field-3.md) L10): The round-2 reviewer confirmed a report at `4cff99ac T24` that three units had paused after their third rejection, followed by resumption after the owner's T26 instruction. Readers report compliance in 14 of 17 units; that denominator was not independently recounted. A candidate on owner delegation and the pause (L10) awaits an owner decision; the detector stays unbuilt.
+- 3.1.0 (2026-12-02; [consensus](2026-12-01-consensus-field-3.md) L1): the reviewer brief now carries the agreed acceptance criterion, the relevant owner decisions and the owner's proportionality limit, and the ledger separates accepting a fact from adopting its remedy (`commands/plan.md` §3–§4). Wording only; no detector, no counter; no benefit is claimed.
 - Options: Build (the detector, on the reopen evidence above) · Defer · `Reject:` remove the item; the rules sentence stays norm-only.
 
 ## 6. Interpreter reminders
@@ -188,6 +189,18 @@ and the options.
 - Not built: the duty already exists in the rules (3.0); whether any plugin text contributes to the failure is unresolved; field round 3 ([consensus](2026-12-01-consensus-field-3.md) L7): 11 owner corrections in one 3.0-only session, continuing after the preference was saved; the host's association count is confounded and was not independently recomputed.
 - Reopen evidence: a blinded comparison on the same model, task, memory and tool length (existing notes vs a restating note) scoring user-facing language, owner corrections and lost meaning; or an owner amendment.
 - Options: Build (after that comparison; P13 if it adds a demand) · Defer · `Reject:` the rules sentence stays the only lever.
+
+## 27. Owner delegation and the three-rejection pause
+- Would: let a recorded owner delegation to decide an agreed unit turn the third-rejection pause into "disclose both positions with reasons, decide", never waiving the fixed-diff re-review of a risk-changing fix ([consensus](2026-12-01-consensus-field-3.md) L10; rules clause reviewed 2026-12-02: `(recorded owner delegation to decide this unit: disclose both with reasons, decide; risk re-review stays)`).
+- Not built: +106 bytes do not fit the injected rules under the 5,000-char ceiling beside the 3.1.0 approval sentence (owner decision 2026-12-02: ceiling kept), and a `plan.md`-only wording would contradict the injected pause; it relaxes the pause (P13 rollback signal: a delegation stretched beyond its unit, or a risk-changing fix accepted without re-review on its strength).
+- Reopen evidence: the existing L10 evidence already supports a cross-vendor review of a replacement that fits the budget; further field cases strengthen the cost judgment; or an owner decision to raise the ceiling, with every combination re-measured.
+- Options: Build · Defer · `Reject:` the pause stays unconditional; an owner who wants the host to decide says so at the pause.
+
+## 28. Reviewer-bar decision in the injected rules
+- Would: put `barred by confidentiality/policy: owner decides` into the injected Recovery rule (+49 bytes), so the decision is in front of the host in ordinary turns.
+- Not built: 3.1.0 states the duty in `commands/plan.md` §3 and the README Contract only (owner decision 2026-12-02: ceiling kept; the approval sentence took the available bytes); outside a plan run the host does not see it, and no effect is claimed either way ([consensus](2026-12-01-consensus-field-3.md) L3).
+- Reopen evidence: a second field case of a reviewer barred by the host alone, a byte-fitting replacement reviewed cross-vendor, or an owner decision on the ceiling.
+- Options: Build · Defer · `Reject:` `plan.md` and the README stay the only places.
 
 ## Closed
 - 12. Runner note: the unresolved-variable limit stated where the note is described. CLOSED 2026-12-01: the README Notes paragraph states the variable-held runner-path limit, and the plan-marker record was deleted in 2.36.0 (F2), so the clarification has no object.

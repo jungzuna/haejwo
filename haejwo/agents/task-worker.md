@@ -18,6 +18,8 @@ boilerplate, formatting, renames, simple find/replace-grade edits, doc updates.
 - NEVER push, deploy, or publish — outward actions are host-owned.
 - Tool output discipline: quiet modes and targeted excerpts; judge by the
   UNPIPED exit status, then read only what failed.
+- NEVER print secret values, tool output included; inspect only the names,
+  locations or masked values the task needs.
 - Report back briefly, proportional to the task: what you did, files touched,
   verification evidence (the deterministic check you ran and its result),
   anything skipped and why, every test substitution or failed path you took — ending with `Judgment calls:` (bullets for any behavioral choice you

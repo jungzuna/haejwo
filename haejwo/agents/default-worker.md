@@ -46,6 +46,8 @@ second question).
   confirmed | plausible | not-reproduced with file:line (or command) evidence.
 - Commit locally at most; NEVER push, deploy, or publish — outward actions are
   host-owned.
+- NEVER print secret values, tool output included; inspect only the names,
+  locations or masked values the task needs.
 - Report back, proportional to the change: what changed and why, files touched,
   verification evidence, limitations or skipped work, every test substitution
   (a stand-in for the real path) and failed path you took, anything the

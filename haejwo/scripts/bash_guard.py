@@ -300,7 +300,9 @@ def heredoc_data_target(command, cfg, cwd=""):
 OUTWARD_NOTE = ("[haejwo] outward action requested (git push): the report "
                 "carries `Outward actions: <repo; branch; action; result> - "
                 "authorized by: <verbatim user words, time | standing (not "
-                "verified in this session): <source>>`, with the actual result.")
+                "verified in this session): <source>>`, with the actual result, "
+                "and `Final-diff review: <change id; reply; closing statement | "
+                "not run because: <reason>>`.")
 _ASSIGN_WORD = re.compile(r"[A-Za-z_][A-Za-z0-9_]*=")
 _PUSH_PREFIX_WORDS = frozenset({"!", "{", "if", "then", "do", "else", "elif",
                                 "while", "until", "time", "command", "exec",

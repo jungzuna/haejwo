@@ -11,7 +11,9 @@ from hjw_common import state_file
 OUTWARD_NOTE = ("[haejwo] outward action requested (git push): the report "
                 "carries `Outward actions: <repo; branch; action; result> - "
                 "authorized by: <verbatim user words, time | standing (not "
-                "verified in this session): <source>>`, with the actual result.")
+                "verified in this session): <source>>`, with the actual result, "
+                "and `Final-diff review: <change id; reply; closing statement | "
+                "not run because: <reason>>`.")
 
 
 def _recs(data):

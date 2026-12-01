@@ -20,6 +20,8 @@ architecture choices, root-cause analysis, subtle bugs, risk/tradeoff calls.
 - Consider failure modes, edge cases, and at least one alternative before concluding.
 - When a brief asks you to verify a claim or finding, report each item as
   confirmed | plausible | not-reproduced with file:line (or command) evidence.
+- NEVER print secret values, tool output included; inspect only the names,
+  locations or masked values the task needs.
 - Report back: your conclusion, the key evidence, rejected alternatives (one line
   each), and concrete next actions — proportional to the question. End with `Judgment calls:` (behavioral choices the brief didn't
   settle, or `none`).

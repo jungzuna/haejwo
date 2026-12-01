@@ -64,6 +64,7 @@ and the options.
   - Host change to Codex's draft: the draft counted only rounds whose findings were all *rejected* by the host, which would not fire on session 2, where every finding was accepted.
   - Related, adopted in 2.35.3: the reviewer now labels provenance and flags beyond-brief remedies (#19), which exposes (a) without enforcing it.
 - 3.0.0 (2026-11-11; [consensus](2026-11-11-consensus-v3.md) F7): candidate (b) ADOPTED as a norm with K = 3: "After 3 consecutive review rejections on one agreed unit, pause for owner with both positions; renaming NEVER resets count." It displaced bytes (the rules are at 3,749/3,750). No detector, no counter and no hook: rounds are still not countable by the plugin, so this item's detector stays unbuilt. No benefit is claimed. Candidate (a) is not adopted as written; the plan-first and brief-traceability norms remain its only lever.
+- Field round 3 (2026-12-01; [consensus](2026-12-01-consensus-field-3.md) L10): The round-2 reviewer confirmed a report at `4cff99ac T24` that three units had paused after their third rejection, followed by resumption after the owner's T26 instruction. Readers report compliance in 14 of 17 units; that denominator was not independently recounted. A candidate on owner delegation and the pause (L10) awaits an owner decision; the detector stays unbuilt.
 - Options: Build (the detector, on the reopen evidence above) · Defer · `Reject:` remove the item; the rules sentence stays norm-only.
 
 ## 6. Interpreter reminders
@@ -102,25 +103,11 @@ and the options.
 - Reopen evidence: the next constitutional amendment (amendment rule), which should carry both edits.
 - Options: Build at the next amendment · Defer · `Reject:` keep the current wording; the README Contract remains the measured source.
 
-## 12. Runner note: the unresolved-variable limit stated where the note is described
-- Would: the plugin README's Notes paragraph says, as the bash-guard paragraph already does for write targets, that a runner path held in a shell variable (`S=…/codex_consult.sh; $S -o …`) is not detected (no note). Field session 1 (project M, 2026-10-30): 13 of 14 runner invocations used that spelling (the 14th was `--help`, excluded by design) → 0 notes. Same patch: one README clarification that the plan-marker record scans the Agent prompt itself, so a `Plan:` line only in a referenced brief file is invisible (field session 1: 6 of 7 records `none` while the brief files carried the marker; debate 8 C3).
-- Not built: documentation only; the detection limit is the 2.32 withdrawn-resolver decision and is unchanged.
-- Reopen evidence: none needed — take it with the next README wording patch (word cap 2,620).
-- Options: Build (one clause) · Defer · `Reject:` the bash-guard sentence covers the shared grammar.
-
-## 13. Norm-only table: credential-use disclosure row
-- Would: add "Credential use stated before use (`.env` sourcing/printing)" to the README's norm-only table with the measured rate — field session 1: 0/13 disclosures ("13 sourcing calls without prior disclosure observed", not necessarily 13 independent decisions; the host sourced production `.env` files in Bash, printed key names once with values stripped, never values); project E round 4 saw the same class. The rules already require the statement; no mechanism claims it.
-- Not built: a README change at acceptance (after field session 2), not a mechanism — K3 forbids new enforcement in this attempt. Debate 8 (2026-10-30, Codex) rejected both a post-use NOTE (a note after sourcing cannot satisfy a before-use obligation, and syntax detection cannot honestly say "sourced" — a conditional segment may never run) and a deny (tightening; K3). P13's condition is field evidence AND independent cross-vendor review — one session can supply the evidence; a second incident is not required (the earlier "needs more than one session" wording was the host's error).
-- Owner-process candidate (K7, outside haejwo): a Claude Code permission deny rule in the project for Bash commands that source or read `.env` — a real control, but UNVERIFIED on this host until measured against compound commands and the supported access paths (debate 8 C4).
-- Reopen evidence: a measured, declared coverage failure (T1), or the owner's explicit amendment.
-- Session 2 (project E, 2026-11-02; [consensus](2026-11-03-consensus-field-2.md) H1): there were 0 sourcing opportunities. The owner asked for the app to be run, the app read its own configured env, and the host listed key names once with the values masked. The omission that did occur was different: 1 episode of substantial test writes into a shared environment, not announced beforehand. Whether those writes were authorized is unresolved and stays in the owner's process (K7).
-- 2.35.3: the README table carries both sessions' rows in these units.
-- Options: Build (table row at acceptance) · Defer · `Reject:` keep the table at the round-4 rows.
-
 ## 14. Bash guard: heredoc bodies in the write scan
 - Would: the in-place/redirect write scan skips quoted-delimiter heredoc bodies (as the push and runner matchers already do), so a `;` or a code-looking word inside a Python/stdin heredoc no longer desyncs the segment split and names prose as a target. Field session 1 (project M, 2026-10-30 13:39 KST): one wrong deny on a Markdown memory edit, recovered with Edit in 5.4 s; the maintainer's read-only analysis command was blocked the same way (`cmd.find("sed -i")` → `fanout`).
 - Not built: long-standing behaviour (identical 2.31.0 → 2.35.1), declared heuristic, below the 2.20 reopen bar ("more than one retry"); the one-line candidate (`_skip_quoted_heredocs` before the scan) flips pinned adversarial cases deny→allow — 7 of 10 in the same-vendor reproduction, 6 of 10 in Codex's (SF9 stays denied); either count violates the 2.26 signed stop condition — so there is no safe fix without a shell parser. Evidence: session 4c990b2c scratchpad impl/F/repro_F.md.
 - Reopen evidence: a second field session with a wrong deny that costs more than one retry, or a shell-parser-based scan reviewed cross-vendor (P13).
+- Field round 3 (2026-12-01; [consensus](2026-12-01-consensus-field-3.md) L8): two further wrong denials — a memory-file `sed` whose expression contained a code file name (3.0.0 field session) and, in the maintainer's evaluating session on 3.0.0 (host-provided), a quoted-heredoc JSON payload that contained an in-place-edit command as data. One retry each: the bar is not met. Open separately: in one 2.35.3 session in-place edits of project Python files were not denied; cause unknown (matcher, hook state or extraction).
 - Options: Build (parser-based scan + the SF rows kept) · Defer · `Reject:` the heuristic stays as declared; hosts use Edit/Write for non-code files too.
 
 ## 15. Runner note: literal-assignment resolver for the NOTE matcher only
@@ -154,15 +141,6 @@ and the options.
 - Reopen evidence: a declared path that breaks without a plugin update, or a host mechanism that could surface the failure.
 - Options: Build (a louder restart notice in the install docs or the update release notes) · Defer · `Reject:` the existing "restart after install/update" line stands.
 
-## 18. Setup guidance when the account rejects the reviewer model
-- Observed (2026-11-02): an external user on a lower-tier ChatGPT plan reported that the reviewer "does not work because model 5.3 is missing".
-  - haejwo hard-codes no model; the runner resolves `CODEX_MODEL` > `codex.model` > the CLI default.
-  - The runner already prints a "model … was rejected before execution" hint.
-  - The setup flow does not tell the user to pick a model their plan allows (setup → Custom → reviewer model, or `model=` in the Codex config).
-- Not built: documentation only, and a single report.
-- Reopen evidence: a second report, or the owner's word. It can then ride the next wording patch.
-- Options: Build (one sentence in `commands/setup.md` and `docs/runners.md`) · Defer · `Reject:` the runner hint is enough.
-
 ## 20. Decisive file-budget experiment
 - Would: settle whether the file budget (counter, warning and deny as one removal target) changes outcomes, with at least 29 paired A2/A3 runs (zero harms then bounds paired harm at 10%, one-sided 95%) under the 2026-11-11 protocol's Amendment 1 rule.
 - Not built: the 2026-11-11 E6 pilot had 12 pairs (harm bound 22%), declared descriptive before it ran; extending that batch would be optional stopping. The budget stays default-on.
@@ -171,6 +149,7 @@ and the options.
 - Open now (owner decision, not a build): keep the budget default-on, or make it opt-in with these numbers printed in the Contract. Rollback signal if it becomes opt-in: protocol Amendment 1, P13.
 - Decided 2026-11-12 (owner-delegated debate, Codex gpt-6-astra; [consensus §12](2026-11-11-consensus-v3.md)): **default-on in 3.0.0**, as a policy choice despite the pass.
 - Reopen evidence, fixed now so it is the last test asked for: a separately budgeted, frozen comparison on the actual 3.x rules with long sessions that demonstrably reach compaction and realistic editing work after it; routing identical between arms; the same complete budget surface removed as in E8; at least 29 fresh pairs; Amendment 1's acceptance, harm, delegation and cost thresholds; incomplete runs count as failures; blinded cross-vendor review. A pass supports opt-in without another speculative veto (rollback signal: Amendment 1, P13). A reproducible budget-caused failure or material rework reopens it earlier.
+- Field round 3 (2026-12-01; [consensus](2026-12-01-consensus-field-3.md) L9), descriptive only: 28 sessions (2.33.0 to 3.0.0), 0 budget denials, 40 last-allowed warnings; the window restarted on task notifications (up to five distinct code files in one human turn). Not the comparison this item names; the reopen evidence is unchanged.
 - Options: Build (the 3.x test) · Defer · `Reject:` keep the budget and close the question.
 
 ## 21. Routing by judgment instead of file count
@@ -198,7 +177,40 @@ and the options.
 - Reopen evidence: a project-level trial first (one line in a project instruction file, plus one line in the diff-review brief) that shows an effect, then an owner amendment of `PROMPTS.md`.
 - Options: Build (after the trial and the amendment) · Defer · `Reject:` no comment guidance; `PROMPTS.md` stands.
 
+## 25. Runner change detection under concurrent sessions
+- Would: let a consult run survive a repository change outside a declared review scope (a path scope, or a disclosed warning instead of a failure), for owners who run several sessions in one repository.
+- Not built: the failure is the declared contract (under concurrent writers a change has attribution unknown), and a path list cannot exclude shared configuration, dependencies or files the reviewer read; field round 3 ([consensus](2026-12-01-consensus-field-3.md) L5): seven runs failed this way across four sessions; the host-side remedy is a fixed tree.
+- Reopen evidence: a measured cost of preparing fixed trees that the owner finds material, plus a scope definition re-audited under P13 for dependencies, renames, symlinks and shared files, with a receipt limitation line and a rollback signal (a wrong success, or a missed change to reviewed material, restores the failure).
+- Options: Build (scope option, cross-vendor reviewed) · Defer · `Reject:` the fail-closed check stands; hosts review fixed trees.
+
+## 26. Report-language restatement
+- Would: restate, in one report-time note, that the record labels stay literal while the explanation is written in the user's language.
+- Not built: the duty already exists in the rules (3.0); whether any plugin text contributes to the failure is unresolved; field round 3 ([consensus](2026-12-01-consensus-field-3.md) L7): 11 owner corrections in one 3.0-only session, continuing after the preference was saved; the host's association count is confounded and was not independently recomputed.
+- Reopen evidence: a blinded comparison on the same model, task, memory and tool length (existing notes vs a restating note) scoring user-facing language, owner corrections and lost meaning; or an owner amendment.
+- Options: Build (after that comparison; P13 if it adds a demand) · Defer · `Reject:` the rules sentence stays the only lever.
+
 ## Closed
+- 12. Runner note: the unresolved-variable limit stated where the note is described. CLOSED 2026-12-01: the README Notes paragraph states the variable-held runner-path limit, and the plan-marker record was deleted in 2.36.0 (F2), so the clarification has no object.
+  - Would: the plugin README's Notes paragraph says, as the bash-guard paragraph already does for write targets, that a runner path held in a shell variable (`S=…/codex_consult.sh; $S -o …`) is not detected (no note). Field session 1 (project M, 2026-10-30): 13 of 14 runner invocations used that spelling (the 14th was `--help`, excluded by design) → 0 notes. Same patch: one README clarification that the plan-marker record scans the Agent prompt itself, so a `Plan:` line only in a referenced brief file is invisible (field session 1: 6 of 7 records `none` while the brief files carried the marker; debate 8 C3).
+  - Not built: documentation only; the detection limit is the 2.32 withdrawn-resolver decision and is unchanged.
+  - Reopen evidence: none needed — take it with the next README wording patch (word cap 2,620).
+  - Options: Build (one clause) · Defer · `Reject:` the bash-guard sentence covers the shared grammar.
+- 13. Norm-only table: credential-use disclosure row. CLOSED 2026-12-01: the norm-only table has carried both sessions' rows since 2.35.3; no mechanism was built.
+  - Would: add "Credential use stated before use (`.env` sourcing/printing)" to the README's norm-only table with the measured rate — field session 1: 0/13 disclosures ("13 sourcing calls without prior disclosure observed", not necessarily 13 independent decisions; the host sourced production `.env` files in Bash, printed key names once with values stripped, never values); project E round 4 saw the same class. The rules already require the statement; no mechanism claims it.
+  - Not built: a README change at acceptance (after field session 2), not a mechanism — K3 forbids new enforcement in this attempt. Debate 8 (2026-10-30, Codex) rejected both a post-use NOTE (a note after sourcing cannot satisfy a before-use obligation, and syntax detection cannot honestly say "sourced" — a conditional segment may never run) and a deny (tightening; K3). P13's condition is field evidence AND independent cross-vendor review — one session can supply the evidence; a second incident is not required (the earlier "needs more than one session" wording was the host's error).
+  - Owner-process candidate (K7, outside haejwo): a Claude Code permission deny rule in the project for Bash commands that source or read `.env` — a real control, but UNVERIFIED on this host until measured against compound commands and the supported access paths (debate 8 C4).
+  - Reopen evidence: a measured, declared coverage failure (T1), or the owner's explicit amendment.
+  - Session 2 (project E, 2026-11-02; [consensus](2026-11-03-consensus-field-2.md) H1): there were 0 sourcing opportunities. The owner asked for the app to be run, the app read its own configured env, and the host listed key names once with the values masked. The omission that did occur was different: 1 episode of substantial test writes into a shared environment, not announced beforehand. Whether those writes were authorized is unresolved and stays in the owner's process (K7).
+  - 2.35.3: the README table carries both sessions' rows in these units.
+  - Options: Build (table row at acceptance) · Defer · `Reject:` keep the table at the round-4 rows.
+- 18. Setup guidance when the account rejects the reviewer model. BUILT in 3.0.1 (2026-12-01; [consensus](2026-12-01-consensus-field-3.md) L13): the second report arrived (a model listed by the reviewer CLI was rejected before execution; the runner failed once with its hint, unretried). One sentence each in `commands/setup.md` and `docs/runners.md`. No automatic model discovery, downgrade or retry.
+  - Observed (2026-11-02): an external user on a lower-tier ChatGPT plan reported that the reviewer "does not work because model 5.3 is missing".
+    - haejwo hard-codes no model; the runner resolves `CODEX_MODEL` > `codex.model` > the CLI default.
+    - The runner already prints a "model … was rejected before execution" hint.
+    - The setup flow does not tell the user to pick a model their plan allows (setup → Custom → reviewer model, or `model=` in the Codex config).
+  - Not built: documentation only, and a single report.
+  - Reopen evidence: a second report, or the owner's word. It can then ride the next wording patch.
+  - Options: Build (one sentence in `commands/setup.md` and `docs/runners.md`) · Defer · `Reject:` the runner hint is enough.
 - 19. Reviewer contract: provenance labels. ADOPTED in 2.35.3 (owner amendment 2026-11-03; [debate 10](2026-11-03-consensus-external-skills.md) P1 → the plan critique in the ledger).
   - Both runners' REVIEWER CONTRACT now asks: "For each finding, label provenance as regression (introduced by this change), base (already present), or unresolved (baseline unavailable, inapplicable, or insufficient), and flag any requested remedy beyond the brief or plan."
   - Source idea: addyosmani/agent-skills (MIT), paraphrased and narrowed.

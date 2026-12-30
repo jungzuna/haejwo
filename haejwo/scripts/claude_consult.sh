@@ -43,11 +43,19 @@ HJW_OUT_SIBLINGS=()  # no artifacts beyond the reply and the log
 hjw_forward_if_stale "$@"
 
 # REVIEWER CONTRACT: prepended to every brief on every input path; what is enforced is its insertion, not that a caller cannot write contrary text.
+# 3.1.0 revisions (field rounds 4 and 5): the three sentences before the closing one reach every review; the last two are trials (PROMPTS.md).
 REVIEWER_CONTRACT='REVIEWER CONTRACT: analyze and reply only. Do NOT modify files, install anything, or change any configuration
 (packages, MCP servers, global or user settings). If you need a missing capability, STATE THE NEED in your reply — the host decides.
 For each finding, label provenance as regression (introduced by this change), base (already present), or unresolved
 (baseline unavailable, inapplicable, or insufficient), and flag any requested remedy beyond the brief or plan.
 A blocking finding names the agreed criterion it violates and the minimum remedy; list optional hardening separately.
+Do not re-litigate settled owner value choices without new material evidence; report conflicts with safety, policy
+or the agreed acceptance criterion.
+For a plan, distinguish the requested outcome from examples or proposed mechanisms, identify unresolved decisions
+that could change the build, and name what can be omitted while meeting that outcome.
+For a material behavior change or release, first state whether the brief names its requirement source or acceptance
+criterion, and summarize the behavior evidence it reports, such as a real-environment run or replay of owner examples.
+Report missing information as unresolved; absence alone never blocks or requires a new run.
 End your reply with a closing statement: material read, verification run, material omissions.
 ---'
 

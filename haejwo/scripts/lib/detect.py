@@ -4,7 +4,7 @@
   snapshot  <workdir> <outfile> [artifact...]   file-backed BEFORE/AFTER state
   compare   <before.json> <after.json>          the verdict + coverage flags
   artifacts [--dir] <cwd> <path>...             refuse artifacts inside the repo (2.21)
-  receipt   <reply> <repo> <base> <before.json> prepend the review receipt to the reply (3.0.0)
+  receipt   <reply> <repo> <base> <before.json> [counts] prepend the review receipt to the reply (3.0.0)
 
 Scope: HEAD, tracked status AND per-path fingerprints, `git diff`/`--cached` digests, untracked CONTENTS
 (sorted, first 2000; presence for all); the entrypoint's artifacts are excluded. NOT covered: global/user
@@ -215,7 +215,8 @@ def cmd_compare(argv):
 # no verdict, no stored state. SNAPSHOT_SCHEMA names the snapshot fields above (bump when they change); the digest
 # is SHA-256 over the canonical JSON of the BEFORE snapshot change detection already took (no second scan).
 SNAPSHOT_SCHEMA = 1
-RECEIPT_LIMITS = "A snapshot identifies the observed state, not reviewer coverage. No inheritance through a merge."
+RECEIPT_LIMITS = ("A snapshot identifies the observed state, not reviewer coverage. No inheritance through a merge. "
+                  "Command counts are event facts, not evidence of what was read.")
 
 
 def one_line(v):
@@ -223,10 +224,23 @@ def one_line(v):
     return "".join("?" if ord(ch) < 32 or ord(ch) == 127 else ch for ch in v)
 
 
+def command_fact(counts):
+    # *[origin: field round 5 (2026-12-29): on one machine the `read-only` sandbox could not start, the runner exited 0,
+    # the reviewer ran no command, and the fact reached only stdout and a log the host deleted — 7 of 7 reviewer calls
+    # in one feature and 29 of 45 in another project's session judged pasted text only (P7)]*
+    if not counts:
+        return "reviewer commands: command counts not recorded by this runner"
+    done, nonzero, unfinished = map(int, counts)
+    return ("reviewer commands observed: %d completed" % done + (", %d exited nonzero" % nonzero if nonzero else "")
+            + (", %d started without observed completion" % unfinished if unfinished else "")
+            + ("" if done else " — file access unverified by command events"))
+
+
 def cmd_receipt(argv):
-    # receipt <reply> <repo> <base> <before.json>: receipt + reviewer bytes -> hidden temp beside the reply (`.` + <=100
-    # name bytes, whole chars, `.*.receipt-tmp`: fits NAME_MAX), its mode, fsynced; ONE os.replace keeps it byte-exact.
-    out, repo, base, snap_path = argv
+    # receipt <reply> <repo> <base> <before.json> [<done> <nonzero> <open>]: receipt + reviewer bytes -> hidden temp
+    # beside the reply (`.` + <=100 name bytes, whole chars, `.*.receipt-tmp`: fits NAME_MAX), its mode, fsynced; ONE
+    # os.replace keeps it byte-exact.
+    out, repo, base, snap_path, *counts = argv
     head = snapshot = "unavailable"
     try:
         with open(snap_path, encoding="ascii") as f:
@@ -240,8 +254,8 @@ def cmd_receipt(argv):
     header = "\n".join(("---- haejwo review receipt (runner facts; not a verdict) ----",
                         "repository: " + (one_line(repo) or "unavailable"),
                         ("base (caller-supplied, not verified): " + one_line(base)) if base else "base: unavailable",
-                        "HEAD: " + head, "snapshot: " + snapshot, "limitations: " + RECEIPT_LIMITS,
-                        "---- end receipt ----", "", "")).encode("utf-8", "surrogateescape")
+                        "HEAD: " + head, "snapshot: " + snapshot, command_fact(counts),
+                        "limitations: " + RECEIPT_LIMITS, "---- end receipt ----", "", "")).encode("utf-8", "surrogateescape")
     tmp, target = None, os.path.realpath(out)  # a symlinked reply keeps its link; the file it names is replaced
     try:
         with open(target, "rb") as f:

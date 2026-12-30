@@ -9,8 +9,15 @@ existing obligation next to the facts of that call, as additionalContext
                   when a state has no `outward_seen`; the state's prompt_id
                   must equal the payload's) and is claimed, under the
                   session lock, in the session list `push_returned_ids`
-                  (cap 64; a claimed id gets no second line). Both lists
-                  stop at 64 ids: later push-bearing calls get no line. The
+                  (a claimed id in the window gets no second line). Both lists are
+                  independent rolling windows of the newest 64 ids (3.1.0
+                  revision, field round 4 M9; they stopped at 64 before).
+                  Bounds: a return for an id evicted from `outward_seen`
+                  gets no line; the windows advance in different orders,
+                  so an id still in `outward_seen` can leave
+                  `push_returned_ids` and a repeated return for it gets a
+                  second line (record 1-64, claim 64 then 1-63, record and
+                  claim 65: a repeated return for 64 emits again). The
                   line quotes the last line of stderr, else of stdout, that
                   is non-empty AFTER sanitizing (hjw_common.sanitize_quoted:
                   an ANSI-only last line is skipped), else "(no output)",
@@ -40,7 +47,8 @@ failed tool call (PostToolUseFailure) gets no line: that path is unmeasured
 and not hooked.
 
 Scope: one line per push-bearing call the bash guard recorded and one per
-detected runner invocation; no state is written except the id lists
+detected runner invocation (unique within the 64-id windows above; a replay
+past a window can emit again); no state is written except the id lists
 (saved without touching `updated_at`, so turn freshness —
 gate.py's stale reset — never moves).
 Origin: field round 3, root-cause consensus 2026-10-26: fact-based
@@ -96,7 +104,9 @@ def claim_push_return(payload, data, sid, tuid):
     """True when `tuid` is a push-bearing call recorded this turn and this
     call claimed (and saved) its one return note; False otherwise —
     including a lock not taken, a failed save or any exception. Never
-    raises."""
+    raises. `push_returned_ids` keeps the newest SESSION_IDS_CAP claims
+    (3.1.0 revision: it no longer refuses past the cap); the module
+    docstring states the bounds this leaves."""
     if not tuid:
         return False
     try:
@@ -111,10 +121,9 @@ def claim_push_return(payload, data, sid, tuid):
             if seen is None:
                 seen = _str_list(state.get("outward_ids")) or []
             claimed = _str_list(state.get("push_returned_ids")) or []
-            if tuid not in seen or tuid in claimed \
-                    or len(claimed) >= SESSION_IDS_CAP:
+            if tuid not in seen or tuid in claimed:
                 return False
-            state["push_returned_ids"] = claimed + [tuid]
+            state["push_returned_ids"] = (claimed + [tuid])[-SESSION_IDS_CAP:]
             return save_state(data, sid, state, touch=False) is None
     except Exception:
         return False

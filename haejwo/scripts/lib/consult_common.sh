@@ -600,10 +600,11 @@ hjw_fail_tail() {
 # `unavailable`), HEAD, and the schema and digest of the BEFORE snapshot change detection already took; no second
 # scan, no stored state, no verdict. A receipt that cannot be written FAILS the run (the signed F6 contract: the
 # receipt is persisted with the returned reply); the reviewer's answer stays in $OUT for diagnosis.
+# Args: the reviewer's completed, nonzero and unfinished command counts; none = this runner has no command stream.
 hjw_receipt_write() {
   local snap="" rrc
   [ "$GIT_OK" = 1 ] && [ "$DETECT_OK" = 1 ] && [ -s "$SNAPDIR/before.json" ] && snap="$SNAPDIR/before.json"
-  bounded 60 python3 "$HJW_LIB/detect.py" receipt "$OUT" "${HJW_SCOPE_ROOT:-}" "${HJW_REVIEW_BASE:-}" "$snap" \
+  bounded 60 python3 "$HJW_LIB/detect.py" receipt "$OUT" "${HJW_SCOPE_ROOT:-}" "${HJW_REVIEW_BASE:-}" "$snap" "$@" \
     2>>"$LOG"
   rrc=$?
   [ "$rrc" -eq 0 ] && return 0

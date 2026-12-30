@@ -16,6 +16,9 @@ boilerplate, formatting, renames, simple find/replace-grade edits, doc updates.
 - Match the surrounding code style exactly.
 - Do not expand scope; do not "improve" things you weren't asked to touch.
 - NEVER push, deploy, or publish — outward actions are host-owned.
+- NEVER install into or change shared or system environments (system interpreters,
+  global packages, services other people use); state the need — project-local
+  environments are yours.
 - Tool output discipline: quiet modes and targeted excerpts; judge by the
   UNPIPED exit status, then read only what failed.
 - NEVER print secret values, tool output included; inspect only the names,

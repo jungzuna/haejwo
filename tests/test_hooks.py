@@ -965,6 +965,9 @@ def main():
             "verbatim user words",                  # 18. quoted authorization
             "test substitutions",                   # 19. acceptance discloses substitutions
             "bounded quiet runs of existing suites",  # 20. F5 suite norm
+            "explicit approval BEFORE acting",      # 21. approval before irreversible deletes, shared/live writes, external uploads (3.1.0)
+            "code/risk/release acceptance",         # 22. record-form scope incl. release acceptance (3.1.0 revision)
+            "reviewer bars (owner decides)",        # 23. the reviewer-bar owner decision (field round 4 M3)
         ]
         for phrase in CANARIES:
             if isinstance(phrase, tuple):
@@ -1000,9 +1003,26 @@ def main():
         # re-measured 4,857 chars (143 headroom) by the combined fixture below.
         # 3.0.0 acceptance contract (F5/F7): same cap, actual 3749; the
         # combined fixture measures 4,862 (60 mocked combinations: max 4,892).
+        # 3.1.0 field round 3 (consensus L2, L6): the approval sentence for
+        # irreversible deletes, shared/live writes and external uploads, and the
+        # record form scoped to code/risk acceptance; the title line dropped to pay
+        # for part of it. Owner decision 2026-12-02: a +58-byte exception to the
+        # byte-neutral condition. Cap re-pinned 3750 -> 3810 (actual 3807); the
+        # combined fixture measures 4,920, and 60 combinations (two hosts x five
+        # config states x HAEJWO_GATE unset/off x roots of 52/70/85 chars) max at
+        # 4,953 chars (Codex, unconfigured with a stored budget, off, 85-char root).
+        # 3.1.0 revision, field round 4 (M3, M6, M12, M13): confidentiality/policy
+        # reviewer bars named as the owner's decision, the approval sentence moved
+        # before approval reuse, release acceptance in the record form, the pause
+        # limited to the disputed unit; paid for by compressing labels and phrases
+        # (the `Routing` heading removed). Byte-neutral within the 3,810 ratchet
+        # (actual 3,806); the combined fixture measures 4,919, and the same 60
+        # combinations max at 4,952 chars (Codex,
+        # unconfigured with a stored budget, off, 85-char root), never the
+        # emergency core.
         rules_size = os.path.getsize(rules_path)
-        check("rules file size within diet budget (<=3750 bytes)",
-              rules_size <= 3750, f"size={rules_size}")
+        check("rules file size within diet budget (<=3810 bytes)",
+              rules_size <= 3810, f"size={rules_size}")
 
         print("== turn_reset.py ==")
         rc, _ = run("turn_reset.py",
@@ -2164,8 +2184,8 @@ def main():
                          # 2.31.1: the record sentence; field round 2: the runner-disclosure sentence
                          # (project M 2026-10-20 reviewer runs from another repo and 0-shell-command reviews
                          # in a demo app went undisclosed) names both tokens
-                         ("haejwo/README.md", 3580),  # 3.0.1: field round 3 observed paths, 3,440 -> 3,577 words (cap 3,440 -> 3,580; the observed-delivery and Stop-block counts, the budget-window field line, the exposure formula's scope and the pre-push note length); 3.0.0 review fixes: 3,401 -> 3,434 (cap 3,410 -> 3,440; receipt base label, failure semantics, leading-block provenance); 3.0.0 acceptance contract: 3,071 -> 3,401 words (cap 3,080 -> 3,410; the 3.0 duties as norms with what stays enforced, the F5 suite norm and its rollback signal, the review receipt, the reviewer's blocking-finding sentence, the 690-char Stop bound); 2.36.0 F3 contract honesty: 2,635 -> 3,071 words (cap 2,640 -> 3,080; the Measured subsection with the 3.0 lab numbers E2/E6/E7 and their limits, the prompt-window unit, push attempts vs executed pushes, Bash-mediated writes; the plan-marker clause removed with its record); 2.35.3 acceptance docs: 2,402 -> 2,635 words (cap 2,410 -> 2,640; norm-only table re-sourced to field sessions 1-2, three measured-path rows, interactive/Codex/setup status, historical parity qualifier, #12 and C3 clauses, reviewer provenance labels; duplicates trimmed first; disclosed in docs/field/STABILIZATION-2034.md); 2.35.2: privacy + lean rewrite, 2,620 -> 2,402 words (cap 2,620 -> 2,410; exit codes, knobs and the codex@openai-codex note moved to docs/runners.md); 2.35.1 documentation patch: 2,580 (at cap) -> 2,620 shipped (turn_reset.py named, plan-marker record outside delegation_guard, config path, setup rounds, 30-day/fingerprint Keep rule, runner nits; disclosed in docs/field/STABILIZATION-2034.md); 2.34.0: the Contract section (K2: mechanisms + exemptions, demonstrated-delivery notes, norm-only omission table with denominators, host/path matrix, T1/T2 maintenance rule) replaced the 2.33 pilot paragraph: 2,249 -> 2,571 words, re-pinned to the shipped count rounded up (disclosed in docs/field/STABILIZATION-2034.md); 2.32.0: Stop record check, withdrawn resolver, runner tokens; field round 3: the honest-promise paragraph and the examples moved out of the rules (P7: mechanism + exemptions); 2.33.0: the re-presentation paragraph (mechanism, three-way detection/execution/outcome distinction, bound, pilot removal condition, exemptions, misses) and the measured host facts; 2.33.0 diff review: measured exposure maxima incl. Stop blocks, the 60-char/tail placeholder rules, silent claim failure, the 64-id push disclosure
-                         ("haejwo/commands/plan.md", 560),  # 2.32.0: the representative-screen checkpoint sentence; 2.33.0: the brief names revision, permitted verification, runner settings and deadline (field: one timeout, a 601 s run)
+                         ("haejwo/README.md", 4170),  # 3.1.0 revision: field round 5, 4,090 -> 4,169 words (cap 4,090 -> 4,170; the duplicate-session warning in the enforcement row, the receipt's command counts and its longer limitation line, the contract's plan sentence); field round 4 (M3, M6, M9, M12, M13; M2/M11 contract), 3,810 -> 4,086 words (cap 3,810 -> 4,090; release acceptance in the record clause, the 3.1 additions bullet: approval read with approval reuse and no test-traffic exemption, the reviewer-bar decision in the rules, the unit-local pause, the two contract sentences with the trial's limit and rollback signal; the contract paragraph; the push-id rolling-window bounds replacing the 64-id stop; the field round 4 return-note line); 3.1.0: field round 3 norms, 3,580 -> 3,810 words (cap 3,580 -> 3,810; the record form scoped to code/risk acceptance and the 3.1 additions bullet: approval before irreversible deletes, shared/live writes and external uploads, the reviewer-bar owner decision, the reviewer-brief criterion and fact/remedy split, the rollback signal); 3.0.1: field round 3 observed paths, 3,440 -> 3,580 words (cap 3,440 -> 3,580; the observed-delivery and Stop-block counts, the budget-window field line, the exposure formula's scope and the pre-push note length); 3.0.0 review fixes: 3,401 -> 3,434 (cap 3,410 -> 3,440; receipt base label, failure semantics, leading-block provenance); 3.0.0 acceptance contract: 3,071 -> 3,401 words (cap 3,080 -> 3,410; the 3.0 duties as norms with what stays enforced, the F5 suite norm and its rollback signal, the review receipt, the reviewer's blocking-finding sentence, the 690-char Stop bound); 2.36.0 F3 contract honesty: 2,635 -> 3,071 words (cap 2,640 -> 3,080; the Measured subsection with the 3.0 lab numbers E2/E6/E7 and their limits, the prompt-window unit, push attempts vs executed pushes, Bash-mediated writes; the plan-marker clause removed with its record); 2.35.3 acceptance docs: 2,402 -> 2,635 words (cap 2,410 -> 2,640; norm-only table re-sourced to field sessions 1-2, three measured-path rows, interactive/Codex/setup status, historical parity qualifier, #12 and C3 clauses, reviewer provenance labels; duplicates trimmed first; disclosed in docs/field/STABILIZATION-2034.md); 2.35.2: privacy + lean rewrite, 2,620 -> 2,402 words (cap 2,620 -> 2,410; exit codes, knobs and the codex@openai-codex note moved to docs/runners.md); 2.35.1 documentation patch: 2,580 (at cap) -> 2,620 shipped (turn_reset.py named, plan-marker record outside delegation_guard, config path, setup rounds, 30-day/fingerprint Keep rule, runner nits; disclosed in docs/field/STABILIZATION-2034.md); 2.34.0: the Contract section (K2: mechanisms + exemptions, demonstrated-delivery notes, norm-only omission table with denominators, host/path matrix, T1/T2 maintenance rule) replaced the 2.33 pilot paragraph: 2,249 -> 2,571 words, re-pinned to the shipped count rounded up (disclosed in docs/field/STABILIZATION-2034.md); 2.32.0: Stop record check, withdrawn resolver, runner tokens; field round 3: the honest-promise paragraph and the examples moved out of the rules (P7: mechanism + exemptions); 2.33.0: the re-presentation paragraph (mechanism, three-way detection/execution/outcome distinction, bound, pilot removal condition, exemptions, misses) and the measured host facts; 2.33.0 diff review: measured exposure maxima incl. Stop blocks, the 60-char/tail placeholder rules, silent claim failure, the 64-id push disclosure
+                         ("haejwo/commands/plan.md", 780),  # 3.1.0 revision: field round 4 (M3, M6, M11), 733 -> 770 words (cap 740 -> 780; §3 the reviewer instruction moved to the runner contract, the reviewer bar as the elaboration of the injected rule, the origin note; §4 the unit-local pause); 3.1.0: field round 3 (L1, L3), 553 -> 733 words (cap 560 -> 740; §3 the brief's acceptance criterion, owner decisions and proportionality limit, the reviewer instruction, the owner's reviewer-bar decision; §4 accepting a fact vs adopting its remedy); 2.32.0: the representative-screen checkpoint sentence; 2.33.0: the brief names revision, permitted verification, runner settings and deadline (field: one timeout, a 601 s run)
                          ("haejwo/commands/setup.md", 940),  # 3.0.1: reviewer model access sentence, 900 -> 935 words (cap 900 -> 940)
                          ("haejwo/commands/status.md", 310)):
             words = len(open(os.path.join(repo, rel), encoding="utf-8").read().split())
@@ -2191,8 +2211,13 @@ def main():
         # HJW_REVIEW_BASE help, the blocking-finding contract sentence) re-pins
         # the ratchet 1830 -> 1900 (shipped 1898); review fixes (lossless root
         # transport, receipt failure fails the run, base label) 1900 -> 1930 (1924).
-        check("line ratchet: runner stack (7 files) <= 1930 lines",
-              not stack_missing and not stack_unlisted and stack_lines <= 1930,
+        # 3.1.0 revision (field round 4, M2/M11): the two reviewer-contract
+        # sentences and their origin line in both runners re-pin 1930 -> 1950
+        # (shipped 1942; the stack stood at 1930 before them).
+        # Field round 5 (2026-12-29): the plan sentence in both runners and the
+        # receipt's command-fact line re-pin 1950 -> 1970 (shipped 1962).
+        check("line ratchet: runner stack (7 files) <= 1970 lines",
+              not stack_missing and not stack_unlisted and stack_lines <= 1970,
               f"lines={stack_lines} missing={stack_missing} unlisted_lib={stack_unlisted}")
 
         # c. Retired surfaces stay retired, across every tracked doc, script and
@@ -2305,6 +2330,24 @@ def main():
                _fm_effort("deep-reasoner")) == ("high", "low", None),
               str((_fm_effort("default-worker"), _fm_effort("task-worker"),
                    _fm_effort("deep-reasoner"))))
+
+        # 3.1.0 (token cost, docs/field/2026-12-23-token-cost.md): default-worker
+        # carried 96% of subagent tokens, so it alone pins an earlier compaction
+        # window (deep-reasoner 0.2 and task-worker 0.0 of the 38 points above 150k).
+        # 200000, not 150000 or 100000: the signed D1 (better worst case, half the
+        # compactions; 100k thrashes). The rollback rule is the signed D8.
+        def _fm_window(name):
+            text = open(os.path.join(PLUGIN, "agents", name + ".md"), encoding="utf-8").read()
+            fm = re.match(r"^---\n(.*?)\n---\n", text, re.S).group(1)
+            m_ = re.search(r"^autoCompactWindow:\s*(\S+)", fm, re.M)
+            return (m_.group(1) if m_ else None,
+                    "# rollback signal (signed Claude x Codex):" in fm and "raise to 300k" in fm)
+        check("agent-file compaction window: default-worker 200000 with its rollback "
+              "signal, task-worker and deep-reasoner none",
+              (_fm_window("default-worker"), _fm_window("task-worker")[0],
+               _fm_window("deep-reasoner")[0]) == (("200000", True), None, None),
+              str((_fm_window("default-worker"), _fm_window("task-worker"),
+                   _fm_window("deep-reasoner"))))
         check("F8 delegation_gate parser reads model: 'opus' from the real "
               "default-worker.md (comment + effort lines present)",
               _agent_file_default(PLUGIN, "default-worker") == "opus",
@@ -2701,7 +2744,9 @@ def main():
                   .replace("haejwo:deep-reasoner", "spawn_agent (deep-reasoner tier)")
                   and all(c4_ctx[k][1].startswith(c4_rules_x)
                           for k in ("unconfigured", "configured", "malformed"))
-                  and "- Implementation -> "
+                  # 3.1.0 revision (field round 4): the routing line reads
+                  # `Implement ->` after the byte-funding compression.
+                  and "- Implement -> "
                       "`spawn_agent (default-worker tier)`." in c4_rules_x,
                   c4_ctx["configured"][1][:300])
             check("2.31 Codex unconfigured: the FULL rules ship (no emergency core), "
@@ -2713,7 +2758,7 @@ def main():
             check("F1/D1 Claude: the injection is the rules file unchanged "
                   "(tier names verbatim)",
                   c4_ctx["claude"][1].startswith(c4_rules_c)
-                  and "- Implementation -> `haejwo:default-worker`."
+                  and "- Implement -> `haejwo:default-worker`."  # 3.1.0 revision wording
                   in c4_ctx["claude"][1]
                   and all(t in c4_ctx["claude"][1] for t in c4_tiers),
                   c4_ctx["claude"][1][:300])
@@ -3747,10 +3792,14 @@ def main():
             # 3.0.0 F6: the review receipt at the head of every returned reply file.
             RECEIPT_HEAD = "---- haejwo review receipt (runner facts; not a verdict) ----"
             RECEIPT_END = "---- end receipt ----"
-            RECEIPT_KEYS = ["repository", "base", "HEAD", "snapshot", "limitations"]
+            # Field round 5 (2026-12-29): the reviewer's command facts, one line; the key
+            # says whether this runner has a command stream.
+            RECEIPT_CMD = {"codex": "reviewer commands observed", "claude": "reviewer commands"}
+            RECEIPT_KEYS = ["repository", "base", "HEAD", "snapshot", "commands", "limitations"]
             RECEIPT_BASE_SUPPLIED = "base (caller-supplied, not verified)"
             RECEIPT_LIMITS = ("A snapshot identifies the observed state, not reviewer "
-                              "coverage. No inheritance through a merge.")
+                              "coverage. No inheritance through a merge. Command counts are "
+                              "event facts, not evidence of what was read.")
 
             def receipt_of(path):
                 """The receipt's fields in order ({} when the block is absent)."""
@@ -3771,6 +3820,40 @@ def main():
                               "remedy beyond the brief or plan.")
             BLOCKING_SENTENCE = ("A blocking finding names the agreed criterion it violates "
                                  "and the minimum remedy; list optional hardening separately.")
+            # 3.1.0 revision (field round 4, M2/M11): two sentences that reach every
+            # review through the contract; the second is a trial (PROMPTS.md rollback).
+            SETTLED_SENTENCE = ("Do not re-litigate settled owner value choices without new "
+                                "material evidence; report conflicts with safety, policy or "
+                                "the agreed acceptance criterion.")
+            # Field round 5 (2026-12-29): the plan sentence, a trial (PROMPTS.md rollback).
+            PLAN_SENTENCE = ("For a plan, distinguish the requested outcome from examples or "
+                             "proposed mechanisms, identify unresolved decisions that could "
+                             "change the build, and name what can be omitted while meeting "
+                             "that outcome.")
+            EVIDENCE_SENTENCE = ("For a material behavior change or release, first state whether "
+                                 "the brief names its requirement source or acceptance criterion, "
+                                 "and summarize the behavior evidence it reports, such as a "
+                                 "real-environment run or replay of owner examples. Report missing "
+                                 "information as unresolved; absence alone never blocks or "
+                                 "requires a new run.")
+            CLOSING_SENTENCE = ("End your reply with a closing statement: material read, "
+                                "verification run, material omissions.")
+
+            def contract_of(path):
+                """The REVIEWER_CONTRACT literal of a runner source (None if absent)."""
+                m = re.search(r"^REVIEWER_CONTRACT='([^']*)'$",
+                              open(path, encoding="utf-8").read(), re.M)
+                return m.group(1) if m else None
+            contracts = [contract_of(codex_script), contract_of(claude_script)]
+            check("3.1.0 revision: both runners carry the identical REVIEWER_CONTRACT",
+                  contracts[0] is not None and contracts[0] == contracts[1],
+                  str([c and len(c) for c in contracts]))
+            norm_contract = " ".join((contracts[0] or "").split())
+            check("3.1.0 revision: the contract carries the settled-choice, the plan and "
+                  "the requirement/behavior-evidence sentences, in that order, right before "
+                  "the closing-statement sentence",
+                  " ".join((SETTLED_SENTENCE, PLAN_SENTENCE, EVIDENCE_SENTENCE, CLOSING_SENTENCE))
+                  in norm_contract, norm_contract[-900:])
 
             # Stub codex/claude executable. Captures argv (one arg per line) +
             # full stdin per invocation; the `--version` probe is NOT captured
@@ -4058,8 +4141,16 @@ exit "$rc"
                 check(f"{label} file-brief: contract asks blocking findings for criterion "
                       "and minimum remedy",
                       bool(calls) and BLOCKING_SENTENCE in calls[0][1], calls[:1])
+                # 3.1.0 revision: the settled-choice and requirement/behavior-evidence
+                # sentences reach the reviewer (wrapped, so whitespace-normalized).
+                check(f"{label} file-brief: contract carries the settled-choice, plan and "
+                      "requirement/behavior-evidence sentences",
+                      bool(calls)
+                      and SETTLED_SENTENCE in " ".join(calls[0][1].split())
+                      and PLAN_SENTENCE in " ".join(calls[0][1].split())
+                      and EVIDENCE_SENTENCE in " ".join(calls[0][1].split()), calls[:1])
 
-                cap2 = os.path.join(runner_tmp, f"cap-{label}-stdin")
+                cap2 =os.path.join(runner_tmp, f"cap-{label}-stdin")
                 make_stub(bin_dir, label, cap2)
                 rc, out, err = run_script(script, ["-"], env, stdin_data="Stdin brief body.\n")
                 calls2 = read_calls(cap2)
@@ -5765,7 +5856,14 @@ exit "$rc"
                       and re.fullmatch(r"schema=1 sha256=[0-9a-f]{64} truncated=0 unreadable=0",
                                        rc1.get("snapshot", "")) is not None
                       and rc1.get("limitations") == RECEIPT_LIMITS
-                      and list(rc1) == RECEIPT_KEYS, str(rc1))
+                      and list(rc1) == [RECEIPT_CMD[who] if k == "commands" else k
+                                        for k in RECEIPT_KEYS], str(rc1))
+                check(f"{who} receipt: no command observed -> the line says what this runner "
+                      "can know",
+                      rc1.get(RECEIPT_CMD[who])
+                      == ("0 completed — file access unverified by command events"
+                          if who == "codex" else "command counts not recorded by this runner"),
+                      str(rc1))
                 rcpt_env = {"PATH": pc_bin + os.pathsep + os.environ.get("PATH", ""),
                             "TMPDIR": pc_tmp}
                 rcpt_out = os.path.join(pc_out_dir, "again.md")
@@ -5793,12 +5891,41 @@ exit "$rc"
                       and rc3.get("snapshot", "").startswith("schema=1 sha256=")
                       and rc3.get("snapshot") != rc1.get("snapshot")
                       and RECEIPT_HEAD in out
-                      and list(rc3) == [RECEIPT_BASE_SUPPLIED if k == "base" else k
+                      and list(rc3) == [{"base": RECEIPT_BASE_SUPPLIED,
+                                         "commands": RECEIPT_CMD[who]}.get(k, k)
                                         for k in RECEIPT_KEYS],
                       f"rc={rc} {rc3} err={err[-300:]}")
                 check(f"{who} receipt: the runner leaves no temp file behind",
                       sorted(os.listdir(pc_tmp)) == [], sorted(os.listdir(pc_tmp)))
                 if who == "codex":
+                    # Command facts from the event stream: (id, exit code), None = started only.
+                    for cf_i, (cf_cmds, cf_want) in enumerate((
+                            (((1, 0), (2, 0)), "2 completed"),
+                            (((1, 0), (2, 1)), "2 completed, 1 exited nonzero"),
+                            (((1, 0), (2, None)),
+                             "1 completed, 1 started without observed completion"),
+                            (((1, 0), (2, 1), (3, None)), "2 completed, 1 exited nonzero, "
+                             "1 started without observed completion"),
+                            (((1, None), (2, None)),
+                             "0 completed, 2 started without observed completion — "
+                             "file access unverified by command events"))):
+                        cf_item = '{"type":"item.%s","item":{"id":"c%d",' \
+                                  '"type":"command_execution","exit_code":%s}}'
+                        ev = events_file(f"ev-receipt-cmds-{cf_i}.jsonl", [
+                            '{"type":"thread.started","thread_id":"stub"}',
+                            *(cf_item % ("started", i, "null") for i, _ in cf_cmds),
+                            *(cf_item % ("completed", i, code) for i, code in cf_cmds
+                              if code is not None),
+                            '{"type":"turn.completed"}'])
+                        cf_out = os.path.join(pc_out_dir, f"cmds-{cf_i}.md")
+                        rc, out, err = run_script(script, ["-o", cf_out,
+                                                           brief_file(f"pc-{who}-brief.md")],
+                                                  dict(rcpt_env, STUB_EVENTS_FILE=ev), cwd=pc_repo)
+                        cf_rc = receipt_of(cf_out)
+                        check(f"codex receipt: command facts -> {cf_want}",
+                              rc == 0 and cf_rc.get(RECEIPT_CMD[who]) == cf_want
+                              and cf_rc.get("limitations") == RECEIPT_LIMITS,
+                              f"rc={rc} {cf_rc} err={err[-300:]}")
                     # Non-git directory (read-only sandbox, the only codex path
                     # that runs there): every observed field reads `unavailable`.
                     ng_dir = tempfile.mkdtemp(prefix="hjw-rcpt-nogit-")
@@ -7372,6 +7499,9 @@ exit "$rc"
         # 2.35.0 setup helper: scripts/setup_probe.py against stub CLIs.
         import r4_a  # noqa: E402
         r4_a.run_section()
+        # 3.1.0 U4: the same session live in another host process.
+        import r5_a  # noqa: E402
+        r5_a.run_section()
 
         print(f"\n{PASS} passed, {len(FAIL)} failed")
         if FAIL:

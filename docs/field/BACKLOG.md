@@ -65,6 +65,7 @@ and the options.
   - Related, adopted in 2.35.3: the reviewer now labels provenance and flags beyond-brief remedies (#19), which exposes (a) without enforcing it.
 - 3.0.0 (2026-11-11; [consensus](2026-11-11-consensus-v3.md) F7): candidate (b) ADOPTED as a norm with K = 3: "After 3 consecutive review rejections on one agreed unit, pause for owner with both positions; renaming NEVER resets count." It displaced bytes (the rules are at 3,749/3,750). No detector, no counter and no hook: rounds are still not countable by the plugin, so this item's detector stays unbuilt. No benefit is claimed. Candidate (a) is not adopted as written; the plan-first and brief-traceability norms remain its only lever.
 - Field round 3 (2026-12-01; [consensus](2026-12-01-consensus-field-3.md) L10): The round-2 reviewer confirmed a report at `4cff99ac T24` that three units had paused after their third rejection, followed by resumption after the owner's T26 instruction. Readers report compliance in 14 of 17 units; that denominator was not independently recounted. A candidate on owner delegation and the pause (L10) awaits an owner decision; the detector stays unbuilt.
+- 3.1.0 (2026-12-02; [consensus](2026-12-01-consensus-field-3.md) L1): the reviewer brief now carries the agreed acceptance criterion, the relevant owner decisions and the owner's proportionality limit, and the ledger separates accepting a fact from adopting its remedy (`commands/plan.md` §3–§4). Wording only; no detector, no counter; no benefit is claimed.
 - Options: Build (the detector, on the reopen evidence above) · Defer · `Reject:` remove the item; the rules sentence stays norm-only.
 
 ## 6. Interpreter reminders
@@ -181,13 +182,76 @@ and the options.
 - Would: let a consult run survive a repository change outside a declared review scope (a path scope, or a disclosed warning instead of a failure), for owners who run several sessions in one repository.
 - Not built: the failure is the declared contract (under concurrent writers a change has attribution unknown), and a path list cannot exclude shared configuration, dependencies or files the reviewer read; field round 3 ([consensus](2026-12-01-consensus-field-3.md) L5): seven runs failed this way across four sessions; the host-side remedy is a fixed tree.
 - Reopen evidence: a measured cost of preparing fixed trees that the owner finds material, plus a scope definition re-audited under P13 for dependencies, renames, symlinks and shared files, with a receipt limitation line and a rollback signal (a wrong success, or a missed change to reviewed material, restores the failure).
+- Field round 4 (2026-12-10; [consensus](2026-12-10-consensus-field-4.md)): 0 change-detection failures in 210 runner invocations; hosts reviewed one worktree per unit.
 - Options: Build (scope option, cross-vendor reviewed) · Defer · `Reject:` the fail-closed check stands; hosts review fixed trees.
 
 ## 26. Report-language restatement
 - Would: restate, in one report-time note, that the record labels stay literal while the explanation is written in the user's language.
 - Not built: the duty already exists in the rules (3.0); whether any plugin text contributes to the failure is unresolved; field round 3 ([consensus](2026-12-01-consensus-field-3.md) L7): 11 owner corrections in one 3.0-only session, continuing after the preference was saved; the host's association count is confounded and was not independently recomputed.
 - Reopen evidence: a blinded comparison on the same model, task, memory and tool length (existing notes vs a restating note) scoring user-facing language, owner corrections and lost meaning; or an owner amendment.
+- Field round 4 (2026-12-10; [consensus](2026-12-10-consensus-field-4.md) M12): one owner correction of report language in the period; record lines changed language after compactions.
 - Options: Build (after that comparison; P13 if it adds a demand) · Defer · `Reject:` the rules sentence stays the only lever.
+
+## 27. Owner delegation and the three-rejection pause
+- Would: let a recorded owner delegation to decide an agreed unit turn the third-rejection pause into "disclose both positions with reasons, decide", never waiving the fixed-diff re-review of a risk-changing fix ([consensus](2026-12-01-consensus-field-3.md) L10; rules clause reviewed 2026-12-02: `(recorded owner delegation to decide this unit: disclose both with reasons, decide; risk re-review stays)`).
+- Not built: +106 bytes do not fit the injected rules under the 5,000-char ceiling beside the 3.1.0 approval sentence (owner decision 2026-12-02: ceiling kept), and a `plan.md`-only wording would contradict the injected pause; it relaxes the pause (P13 rollback signal: a delegation stretched beyond its unit, or a risk-changing fix accepted without re-review on its strength).
+- Reopen evidence: the existing L10 evidence already supports a cross-vendor review of a replacement that fits the budget; further field cases strengthen the cost judgment; or an owner decision to raise the ceiling, with every combination re-measured.
+- Field round 4 (2026-12-10; [consensus](2026-12-10-consensus-field-4.md) M6): the unit-local pause shipped in the 3.1.0 revision as a clarification of "one agreed unit" (only the disputed unit pauses; independent units continue); the host-resolution relaxation stays deferred. Evidence: 11 pauses in 14 third-rejection cases; 3 host decisions under a standing owner instruction, with both positions disclosed and re-review kept.
+- Options: Build · Defer · `Reject:` the pause stays unconditional; an owner who wants the host to decide says so at the pause.
+
+## 29. Runner note after an unquoted heredoc
+- Would: let the runner-note matcher see a runner call that follows an unquoted heredoc (`<<EOF`) in the same Bash command, for the NOTE only, never for a deny path. Distinct from #15 (a runner path held in a shell variable).
+- Not built: field round 4 ([consensus](2026-12-10-consensus-field-4.md) M10) measured the miss at 74 of 184 runner invocations in one session (lab E2: 20 of 161); every detected call got its note, and readers saw closing statements carried into reports with and without it, so the note's benefit is undemonstrated (which does not establish uselessness) and the parser is not extended on its account.
+- Reopen evidence: a controlled comparison (same model, task and reviewer replies; sessions with and without the runner note) showing the note changes host behaviour, plus cross-vendor review of the heredoc grammar (P13).
+- Options: Build (heredoc-aware NOTE matcher + canary) · Defer · `Reject:` the documented miss stands; the README lists it.
+
+## 30. Edit budget: worktrees under the session scratchpad
+- Would: recognise a git worktree kept under the session scratchpad as project code, so the main agent's edits there count toward the file budget instead of taking the scratch exemption.
+- Not built: the exemption is by design (throwaway work stays cheap); field round 4 ([consensus](2026-12-10-consensus-field-4.md) M14) observed such worktrees and no harm from them; this is a tightening (P13: field evidence AND cross-vendor review), and telling a worktree from scratch needs a git probe inside a hook that must fail open.
+- Reopen evidence: a field case where main-agent edits in a scratchpad worktree skipped delegation for work that reached a commit with a material defect, plus a detection reviewed cross-vendor that fails open.
+- Options: Build · Defer · `Reject:` the scratch exemption stays as declared.
+
+## 31. Runner: code-only snapshot option
+- Would: a runner option that sends the reviewer a code-only copy of the repository, for owners whose confidentiality or policy bars sending data or documents.
+- Not built: field round 4 ([consensus](2026-12-10-consensus-field-4.md) M3): one feature was reviewed on a host-made code-only copy and the path was dropped after a compaction; 2.22 removed `--snapshot`. Risks: tracked secrets in code, history, symlinks and submodules carrying material past the boundary; a copy that silently falls back to the live repository would breach the owner's bar. The bar itself is now the owner's decision in the injected rules (#28, closed).
+- Reopen evidence: an owner request for the option, plus a design reviewed cross-vendor that defines the included set, excludes history, resolves symlinks and submodules, NEVER falls back silently to the live repository, and states its limits in the review receipt.
+- Options: Build · Defer · `Reject:` hosts prepare permitted copies themselves; the owner decision names the path.
+
+## 32. Diagnosis at the second rejection
+- Would: at the second consecutive rejection on one unit, the host states why the unit keeps failing (scope or criteria the host added, a reviewer advisory adopted as a mechanism, a criterion never agreed) before a third round.
+- Not built: field round 4 ([consensus](2026-12-10-consensus-field-4.md) M5, M6): in one feature most units' first diff round was rejected, loops were fed by host-added scope and adopted advisories, and reviewer validity could not be judged without the reply texts; the injected rules have no bytes for it, and text outside them has no demonstrated reach (M11).
+- Reopen evidence: reply texts showing loops a second-round diagnosis would have cut, plus a byte-fitting wording reviewed cross-vendor (P13: a tightening).
+- Options: Build · Defer · `Reject:` the three-rejection pause stays the only checkpoint.
+
+## 33. Coverage for releases that pass no review
+- Would: reach releases that pass no independent review (no runner call, or a barred reviewer), so the requirement-source and behaviour-evidence question is asked of them too.
+- Not built: unsolved. The 3.1.0 revision trial lives in the reviewer contract and reaches only reviewed work; field round 4 ([consensus](2026-12-10-consensus-field-4.md) M2, M3): one feature made no reviewer-runner call across 20 commit commands and 8 pushes, and another's first two versions reached a test server without review. The fixed record form now covers release acceptance, which records an omission but reviews nothing.
+- Reopen evidence: a proposal that reaches unreviewed releases without a semantic authorization gate, reviewed cross-vendor, with field evidence of a release defect a requirement check would have caught.
+- Options: Build · Defer · `Reject:` the record form's stated omission is the whole coverage.
+
+## 35. Repeating an unanswered question
+- Would: stop the host re-asking the same open question on every wake-up while the owner is away (ask once, list it as open, continue independent work).
+- Not built: field round 5 ([consensus](2026-12-29-consensus-field-5.md) H5): one question asked 13 times over two hours and another 13 times unanswered; the rules' "NEVER re-ask within it" concerns authorization already given, not an unanswered question, and no evidence shows another injected sentence would be followed (the rules file has four bytes free).
+- Reopen evidence: the pattern recurring on a version newer than 3.0.0, plus a byte-neutral wording reviewed cross-vendor (P13: a tightening).
+- Options: Build · Defer · `Reject:` host and model behaviour outside a lubricant layer.
+
+## 36. Executable handoffs verified before delivery
+- Would: have the host run, or state as not run, any command or instruction document it hands to the owner or to another session.
+- Not built: field round 5 (H5): handoffs failed on first use at least seven times across four sessions; "Observe appearance before accepting it" does not clearly cover them. The 3.1.0 contract's behaviour-evidence question reaches reviewed work only.
+- Reopen evidence: handoff failures on 3.1.0 or later in work that passed the contract's behaviour-evidence question, plus a byte-neutral wording reviewed cross-vendor.
+- Options: Build · Defer · `Reject:` the behaviour-evidence question is the whole coverage.
+
+## 37. Re-audit of the `default-worker` effort pin
+- Would: re-measure `effort: high` against medium on the current worker model with frozen tasks, judged by complete accepted outcomes including corrections (P13: a role's model change re-audits the constraints calibrated to it).
+- Not built: signed in field round 5 (H3) and not yet run; the pin was calibrated 2026-10-03 on an older model, and in this round output was 25% of the worker's input-equivalent cost on the newer model against 18% on the older.
+- Reopen evidence: none needed: run it before the next change to worker tiers or tokens.
+- Options: Build · Defer · `Reject:` the pin stays until a field defect names it.
+
+## 38. Duplicate-session warning outside the prompt event
+- Would: tell a host about a second live process on its session when a task notification or a long autonomous turn arrives before its next prompt.
+- Not built: the 3.1.0 warning fires at UserPromptSubmit only (field round 5, H6; plan critique: earlier delivery is an additional requirement); item 3 already records that notifications carry no prompt event.
+- Reopen evidence: a field case where the warning came too late to prevent duplicate workers or a bypassed pause.
+- Options: Build · Defer · `Reject:` awareness at the next prompt is the whole coverage.
 
 ## Closed
 - 12. Runner note: the unresolved-variable limit stated where the note is described. CLOSED 2026-12-01: the README Notes paragraph states the variable-held runner-path limit, and the plan-marker record was deleted in 2.36.0 (F2), so the clarification has no object.
@@ -217,7 +281,17 @@ and the options.
   - Evidence: the session-2 classification in #5.
   - The "zero findings is valid / do not invent" half was dropped, because 0 invented findings were observed.
   - The labels are the reviewer's claims. They block, waive and route nothing. No benefit (for example, fewer rounds) is claimed.
+- 28. Reviewer-bar decision in the injected rules. BUILT in the 3.1.0 revision ([consensus](2026-12-10-consensus-field-4.md) M3): the injected User-decisions list names a confidentiality/policy reviewer bar as the owner's decision (`confidentiality/policy reviewer bars (owner decides)`), paid for by compressions within the 3,810-byte ratchet; `commands/plan.md` §3 names the permitted paths. The reopen condition was met: in field round 4 the host alone barred the reviewer in two features.
+  - Would: put `barred by confidentiality/policy: owner decides` into the injected Recovery rule (+49 bytes), so the decision is in front of the host in ordinary turns.
+  - Not built (3.1.0): `commands/plan.md` §3 and the README Contract only (owner decision 2026-12-02: ceiling kept; the approval sentence took the available bytes); outside a plan run the host does not see it ([consensus](2026-12-01-consensus-field-3.md) L3).
+  - Reopen evidence: a second field case of a reviewer barred by the host alone, a byte-fitting replacement reviewed cross-vendor, or an owner decision on the ceiling.
+  - Options: Build · Defer · `Reject:` `plan.md` and the README stay the only places.
 - D11 (preserve the edit budget across hand-back turns): CLOSED as not adopted (debate 6) — a tightening without demonstrated need. Reopen only under T1/T2.
+- 34. Fresh worker instead of continuing a large or idle one. CLOSED 2026-12-23 as rejected ([token cost](2026-12-23-token-cost.md) D3, signed Claude × Codex): no demonstrated accepted-outcome advantage justifies a new routing rule.
+  - Would: tell the host when to brief a fresh worker instead of continuing an existing one (a large context, or an idle gap past the subagent cache lifetime).
+  - Not built: at least half of subagent input-equivalent tokens came after a worker's first continuation and the median continued worker held 288k of context, but that share also describes useful work, a fresh worker pays start-up and rediscovery, the compaction window shrinks what a continued worker retains, and the injected rules have 4 bytes free.
+  - Reopen evidence: sampled continuations on 3.1.0 that retain unrelated history or repeat completed work, where a fresh brief plausibly lowers total accepted-outcome cost; plus a byte-fitting wording reviewed cross-vendor.
+  - Options: Build · Defer · `Reject:` the compaction window stays the only lever (chosen).
 
 ## Rejected alternatives
 - 2.35.0 — keep the current setup flow + documentation only (say setup is once per machine): rejected because the measured cost is in the flow itself — on project E ≈ 4–5 min, ≈ 10 model turns, three question rounds and a read-only attempt plus retry that a 36 ms preflight already shows cannot succeed here — and documentation removes none of it (owner amendment, docs/field/STABILIZATION-2034.md).

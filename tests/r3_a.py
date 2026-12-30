@@ -370,23 +370,74 @@ def run_section():
         check("R3 bash_guard: no tool_use_id -> counted, no id",
               st.get("outward_calls") == 1 and st.get("outward_ids") == []
               and st.get("outward_seen") == [], str(st))
-        # outward_seen stops at 64: later ids are counted on every replay (README:
-        # no dedupe, no return note)
+        # 3.1.0 revision (field round 4 M9): outward_seen and push_returned_ids are
+        # rolling windows of the newest 64 ids. Until then outward_seen stopped at
+        # 64 and a weeks-long session got no return note after its 64th push.
         d2 = fresh()
         _seed(d2, {"prompt_id": "p1", "files": [], "updated_at": time.time(),
                    "outward_seen": [f"s{k}" for k in range(64)]})
         T.run("bash_guard.py", _pre_bash("git push", "toolu_65"), d2)
         T.run("bash_guard.py", _pre_bash("git push", "toolu_65"), d2)
         st = _state(d2)
-        check("R3 bash_guard: outward_seen full (64) -> a later id is not deduped",
-              len(st.get("outward_seen")) == 64 and "toolu_65" not in st["outward_seen"]
-              and st.get("outward_calls") == 2, str(st)[:300])
+        check("R3 bash_guard: outward_seen full (64) -> a 65th id IS recorded, the "
+              "oldest evicted, and its immediate replay is deduped",
+              st.get("outward_seen") == [f"s{k}" for k in range(1, 64)] + ["toolu_65"]
+              and st.get("outward_calls") == 1, str(st)[:300])
         rc, out = T.run("post_bash.py", _post_bash("git push", "toolu_65", stderr="x"), d2)
-        check("R3 post_bash: an id beyond the 64-id session list gets no return note",
-              silent(rc, out), str(out))
+        check("R3 post_bash: the 65th push-bearing id gets its return note",
+              _ctx(out, "PostToolUse") == PUSH_T.format(id="toolu_65", tail="x",
+                                                        interrupted="")
+              and _state(d2).get("push_returned_ids") == ["toolu_65"], str(out))
         T.run("bash_guard.py", _pre_bash("git push", "s3"), d2)
         check("R3 bash_guard: an id already in outward_seen is not recounted",
-              _state(d2).get("outward_calls") == 2, str(_state(d2))[:300])
+              _state(d2).get("outward_calls") == 1, str(_state(d2))[:300])
+        T.run("bash_guard.py", _pre_bash("git push", "s0"), d2)
+        st = _state(d2)
+        check("R3 bash_guard: a replay of an evicted id is counted again (disclosed bound)",
+              st.get("outward_calls") == 2 and st.get("outward_seen")[-1] == "s0"
+              and "s1" not in st["outward_seen"] and len(st["outward_seen"]) == 64,
+              str(st)[:300])
+        rc, out = T.run("post_bash.py", _post_bash("git push", "s1", stderr="x"), d2)
+        check("R3 post_bash: a return after its id left outward_seen gets no note "
+              "(disclosed bound)",
+              silent(rc, out) and "s1" not in _state(d2).get("push_returned_ids", []),
+              str(out))
+        # The disclosed bounds, through the real hooks in one turn: the two windows
+        # advance in different orders. Record ids 1-64; claim returns in order 64,
+        # 1-63; record and claim 65 (evicts 1 from outward_seen and 64 from
+        # push_returned_ids): a repeated return for 64, still seen, emits again.
+        # Then a replay of id 1 (evicted) is counted again: 65 distinct + 1 = 66.
+        d3 = fresh()
+        T.run("turn_reset.py", _prompt("p1"), d3)
+        for k in range(1, 65):
+            T.run("bash_guard.py", _pre_bash("git push", f"toolu_w{k}"), d3)
+        for k in [64] + list(range(1, 64)):
+            T.run("post_bash.py", _post_bash("git push", f"toolu_w{k}", stderr="x"), d3)
+        st = _state(d3)
+        check("R3 rolling windows: 64 recorded and 64 claimed, nothing evicted yet",
+              st.get("outward_seen") == [f"toolu_w{k}" for k in range(1, 65)]
+              and st.get("push_returned_ids")
+              == [f"toolu_w{k}" for k in [64] + list(range(1, 64))]
+              and st.get("outward_calls") == 64, str(st)[:300])
+        T.run("bash_guard.py", _pre_bash("git push", "toolu_w65"), d3)
+        rc, out = T.run("post_bash.py", _post_bash("git push", "toolu_w65", stderr="x"), d3)
+        st = _state(d3)
+        check("R3 rolling windows: the 65th id is recorded and claimed; each window "
+              "evicts its own oldest (1 from outward_seen, 64 from push_returned_ids)",
+              _ctx(out, "PostToolUse") == PUSH_T.format(id="toolu_w65", tail="x",
+                                                        interrupted="")
+              and st.get("outward_seen") == [f"toolu_w{k}" for k in range(2, 66)]
+              and st.get("push_returned_ids")
+              == [f"toolu_w{k}" for k in range(1, 64)] + ["toolu_w65"], str(st)[:300])
+        rc, out = T.run("post_bash.py", _post_bash("git push", "toolu_w64", stderr="y"), d3)
+        check("R3 rolling windows: a repeated return for 64 emits a second note "
+              "(disclosed bound)",
+              _ctx(out, "PostToolUse") == PUSH_T.format(id="toolu_w64", tail="y",
+                                                        interrupted=""), str(out))
+        T.run("bash_guard.py", _pre_bash("git push", "toolu_w1"), d3)
+        check("R3 rolling windows: one turn, 65 distinct ids then a replay of the "
+              "first -> outward_calls 66 (disclosed bound)",
+              _state(d3).get("outward_calls") == 66, str(_state(d3))[:300])
 
         # --- 2.34: stale 2.33.0 state keys load; id lists carried, pilot keys not
         lists = {"review_ids": ["r1"], "outward_seen": ["o1"], "push_returned_ids": ["o1"]}

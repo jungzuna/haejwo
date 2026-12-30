@@ -355,11 +355,17 @@ def carry_session_flags(prev, state):
 
 
 # Session-scoped tool_use_id lists that dedupe the PostToolUse notes (field
-# round 3, bundle B). Carried across every turn reset. Caps: `review_ids`
-# keeps the newest SESSION_IDS_CAP ids; `outward_seen` (bash_guard.py) and
-# `push_returned_ids` (post_bash.py) stop growing at SESSION_IDS_CAP, so
-# later push-bearing calls get no return note and no dedupe (README
-# discloses it).
+# round 3, bundle B). Carried across every turn reset. Each list is an
+# independent rolling window of the newest SESSION_IDS_CAP ids: `review_ids`,
+# `outward_seen` (bash_guard.py) and `push_returned_ids` (post_bash.py; the
+# last two stopped growing at the cap until the 3.1.0 revision, field round
+# 4 M9). Bounds (README discloses them): a replay of an id evicted from
+# `outward_seen` is counted again in `outward_calls` (one turn, 65 distinct
+# ids, then a replay of the first: 66); the push windows advance in
+# different orders, so an id still in `outward_seen` can leave
+# `push_returned_ids` and a repeated return for it emits a second note
+# (record 1-64, claim 64 then 1-63, record and claim 65: a repeated return
+# for 64 emits again); a return after its id left `outward_seen` gets no note.
 SESSION_ID_LISTS = ("review_ids", "outward_seen", "push_returned_ids")
 SESSION_IDS_CAP = 64
 
@@ -881,6 +887,161 @@ class state_lock:
         except Exception:
             pass
         return False
+
+
+# Live host processes (3.1.0): one small file per Claude Code process,
+# <data>/instances/<boot>-<pidns>-<pid>-<start>.json, naming the session that
+# process has open. Origin: field rounds 4 and 5 (at least six cases of one
+# session live in two terminals). The file name is the identity: only records
+# of this boot and this pid namespace can be checked against /proc; any other
+# record is neither live nor dead here and leaves by age alone.
+_PROC = "/proc"
+HOST_COMM = "claude"  # the CLI's process name (measured on 2.1.358)
+HOST_WALK_LEVELS = 8
+INSTANCE_SCAN_CAP = 300
+INSTANCE_FOREIGN_DAYS = 7  # = prune_state's max_age_days
+INSTANCE_WARNED_CAP = 32  # sessions, and keys per session, in one `warned`
+_INSTANCE_FILE = re.compile(r"(([0-9a-f]{32}-\d+)-(\d+)-(\d+))\.json(?:\.tmp)?")
+
+
+def _proc_stat(pid):
+    """(comm, state, ppid, start time) of `pid`; raises when unreadable."""
+    with open(f"{_PROC}/{pid}/stat", "rb") as f:
+        head, _, tail = f.read().rpartition(b")")  # comm may hold spaces or ")"
+    fields = tail.split()
+    return (head.partition(b"(")[2].decode("utf-8", "replace"),
+            fields[0].decode(), int(fields[1]), int(fields[19]))
+
+
+def host_instance():
+    """The key of the Claude Code process running this hook — its nearest
+    ancestor named HOST_COMM — or None when any part cannot be read."""
+    try:
+        with open(f"{_PROC}/sys/kernel/random/boot_id") as f:
+            boot = f.read().strip().replace("-", "")
+        pidns = re.sub(r"\D", "", os.readlink(f"{_PROC}/self/ns/pid"))
+        pid = os.getppid()
+        for _ in range(HOST_WALK_LEVELS):
+            comm, _state, ppid, start = _proc_stat(pid)
+            if comm == HOST_COMM:
+                key = f"{boot}-{pidns}-{pid}-{start}"
+                return key if _INSTANCE_FILE.fullmatch(key + ".json") else None
+            pid = ppid
+    except Exception:
+        pass
+    return None
+
+
+def _instance_live(pid, start):
+    """True / False = verified against /proc; None = cannot tell. A zombie
+    keeps its pid and start time but runs nothing: not live."""
+    try:
+        _comm, state, _ppid, now_start = _proc_stat(pid)
+    except (FileNotFoundError, ProcessLookupError):
+        return False
+    except Exception:
+        return None
+    return now_start == int(start) and state not in ("Z", "X", "x")
+
+
+def _read_instance(path):
+    """The record; {} when there is none; None when one exists but cannot be
+    read or parsed (what it said is unknown, not empty)."""
+    try:
+        with open(path) as f:
+            rec = json.load(f)
+        return rec if isinstance(rec, dict) else None
+    except FileNotFoundError:
+        # a dangling symlink raises this too: the entry exists, its content is unknown
+        try:
+            return None if os.path.lexists(path) else {}
+        except Exception:
+            return None
+    except Exception:
+        return None
+
+
+def _live_instances(idir, own_key, now):
+    """[(key, record)] of the OTHER verified-live processes, pruning on the
+    way: a dead process's file at once, one that cannot be checked here only
+    past INSTANCE_FOREIGN_DAYS, a live one never. A live process's record that
+    cannot be read is skipped and kept. Bounded; stops silently."""
+    live = []
+    try:
+        host = own_key.rsplit("-", 2)[0]
+        found = [m for m in map(_INSTANCE_FILE.fullmatch, os.listdir(idir))
+                 if m and m.group(1) != own_key]
+        found.sort(key=lambda m: m.group(2) != host)  # checkable records first
+        for m in found[:INSTANCE_SCAN_CAP]:
+            path = os.path.join(idir, m.group(0))
+            if m.group(2) == host:
+                alive = _instance_live(m.group(3), m.group(4))
+                rec = _read_instance(path) if alive and path.endswith(".json") else None
+                if rec is not None:
+                    live.append((m.group(1), rec))
+                dead = alive is False
+            else:
+                dead = os.path.getmtime(path) < now - INSTANCE_FOREIGN_DAYS * 86400
+            if dead:
+                os.unlink(path)
+    except Exception:
+        pass
+    return live
+
+
+def track_instance(root, data_dir, payload, detect=False):
+    """Record that this host process has the payload's session open; with
+    `detect`, return the minutes since ANOTHER live process on this machine
+    recorded the same session, once per (this process, that process, session)
+    — else None. Main agent on Claude Code only.
+
+    `warned` ({session: [other keys]}, the oldest past INSTANCE_WARNED_CAP
+    dropped) lives in this process's own file, not the session state: a third
+    process resuming the session must still be told. It outlives a switch to
+    another session and back. When this process's own record exists but cannot
+    be read, who was told is unknown: nothing is said and the file is left as
+    it is — rewriting it would forget the history and repeat warnings. One lock
+    covers the directory; when it is busy nothing is read or written and the
+    next prompt tries again. A warning whose record did not land is not given
+    (it would repeat every prompt). Never raises (P4)."""
+    try:
+        sid = payload.get("session_id")
+        if not isinstance(sid, str) or not sid or is_subagent(payload) or on_codex_host(root, data_dir):
+            return None
+        key = host_instance()
+        if not key:
+            return None
+        idir = os.path.join(data_dir, "instances")
+        lock = _try_lock(os.path.join(idir, ".lock"))
+        if lock is None:
+            return None
+        with lock:  # closing the handle releases the flock
+            now = time.time()
+            path = os.path.join(idir, key + ".json")
+            own = _read_instance(path)
+            if own is None:
+                return None
+            warned = own.get("warned", {})
+            if isinstance(warned, list):  # the shape of an unreleased 3.1.0 build
+                warned = {}
+            told = warned.get(sid, [])
+            seen = [(rec["last_seen"], other)
+                    for other, rec in (_live_instances(idir, key, now) if detect else ())
+                    if rec.get("session_id") == sid and other not in told
+                    and isinstance(rec.get("last_seen"), (int, float))]
+            last, other = max(seen, default=(None, None))
+            minutes = None
+            if other:
+                minutes = max(int((now - last) // 60), 0)
+                warned.pop(sid, None)  # re-added last: the newest session
+                warned[sid] = (told + [other])[-INSTANCE_WARNED_CAP:]
+                warned = dict(list(warned.items())[-INSTANCE_WARNED_CAP:])
+            with open(path + ".tmp", "w") as f:
+                json.dump({"session_id": sid, "last_seen": now, "warned": warned}, f)
+            os.replace(path + ".tmp", path)
+            return minutes
+    except Exception:
+        return None
 
 
 def allow(additional_context=None):

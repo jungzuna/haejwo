@@ -742,13 +742,16 @@ def record_outward_attempt(payload, data, record):
     Bundle B (2.33.0): the same state write also keeps, on the FIRST sight
     of a tool_use_id, `outward_calls` +1 (turn) and the id in `outward_ids`
     (turn, display only, cap OUTWARD_IDS_CAP).
-    First sight is decided by the session list `outward_seen` (cap
-    SESSION_IDS_CAP; it stops growing there, so a later id is counted on
-    every replay — no dedupe — and post_bash.py gives it no return note);
-    an id already in `outward_seen` is a replay and changes no count (diff
-    review D2: the capped display list was the dedupe set, so a replayed 9th
-    id counted twice). No id: always counted. No command text
-    is stored. The turn boundary is applied before the save, as in gate.py,
+    First sight is decided by the session list `outward_seen`, a rolling
+    window of the newest SESSION_IDS_CAP ids (3.1.0 revision, field round 4
+    M9: the 2.33.0 list stopped growing at the cap, so a weeks-long session
+    got no return note after its 64th push-bearing call); an id already in
+    `outward_seen` is a replay and changes no count (diff review D2: the
+    capped display list was the dedupe set, so a replayed 9th id counted
+    twice). A replay of an id the window has evicted is counted again (one
+    turn, 65 distinct ids, then a replay of the first: 66), and post_bash.py
+    gives a return for an evicted id no note. No id: always counted. No
+    command text is stored. The turn boundary is applied before the save, as in gate.py,
     so refreshing `updated_at` here is gate.py's own semantics."""
     sid = payload.get("session_id", "unknown")
     tuid = payload.get("tool_use_id")
@@ -771,8 +774,7 @@ def record_outward_attempt(payload, data, record):
                                        state.get("outward_seen")))
                 if tuid is None or tuid not in seen:
                     if tuid is not None:
-                        if len(seen) < SESSION_IDS_CAP:
-                            seen.append(tuid)
+                        seen = (seen + [tuid])[-SESSION_IDS_CAP:]
                         if len(ids) < OUTWARD_IDS_CAP and tuid not in ids:
                             ids.append(tuid)
                     state["outward_ids"] = ids

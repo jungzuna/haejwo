@@ -22,6 +22,7 @@ from hjw_common import (  # noqa: E402
     CODEX_SPAWN_WORKER, DEFAULT_CONFIG, PASSABLE_MODEL_ALIASES, STALE_DAYS,
     command_name, gate_disabled_by_env,
     load_config_with_status, on_codex_host, paths, read_payload,
+    track_instance,
 )
 
 # Self-imposed injection budget (not a platform limit). Keep rules DISCIPLINED
@@ -275,8 +276,8 @@ def render_summary(g, models, on_codex, configured, reviewer_on, label="",
 
 
 def main():
-    os.umask(0o077)  # cold-loop F15: every hook, though this one writes nothing
-    read_payload()  # consume stdin; content unused
+    os.umask(0o077)  # cold-loop F15: state files are per-user
+    payload = read_payload()  # used only for the instance record below
     root, data = paths(sys.argv)
     cfg, cfg_status = load_config_with_status(data)
 
@@ -401,7 +402,15 @@ def main():
             "hookEventName": "SessionStart",
             "additionalContext": context,
         }
-    }))
+    }), flush=True)
+    # Record which session this host process has open. It runs after the
+    # output is flushed, and a caught exception does not alter those bytes (a
+    # stalled filesystem call could still delay this hook's exit). The warning
+    # itself is turn_reset.py's; this injection has no room for it (MAX_LEN).
+    try:
+        track_instance(root, data, payload)
+    except Exception:
+        pass
     sys.exit(0)
 
 
